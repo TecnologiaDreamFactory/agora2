@@ -1,0 +1,572 @@
+/* ============================================
+   E AGORA? — VERSÃO LOUCA (GLITCH / CYBERPUNK)
+   Impacto visual: scanlines, neon, RGB split
+   ============================================ */
+
+:root {
+    --louca-bg: #004080;
+    --louca-bg-panel: #0a0a12;
+    --louca-cyan: #00f5ff;
+    --louca-magenta: #ff00aa;
+    --louca-white: #e8e8ff;
+    --louca-border: rgba(0, 245, 255, 0.4);
+    --louca-glow: 0 0 20px rgba(0, 245, 255, 0.3);
+    --louca-glow-strong: 0 0 30px rgba(0, 245, 255, 0.6);
+}
+
+/* Bloquear scroll no loader */
+body.loader-active {
+    overflow: hidden !important;
+    position: fixed !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Ocultar conteúdo principal até o loader terminar */
+body.loader-active .hq-container-louca,
+body.loader-active .louca-footer {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+body.versao-louca {
+    margin: 0;
+    padding: 0;
+    background: var(--louca-bg);
+    color: var(--louca-white);
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    position: relative;
+}
+
+html {
+    scroll-behavior: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* ========== SCROLLBAR PERSONALIZADA ========== */
+/* Webkit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--louca-border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--louca-cyan);
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--louca-border) transparent;
+}
+
+/* Scanlines overlay */
+.scanlines {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.15) 2px,
+        rgba(0, 0, 0, 0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.4;
+}
+
+/* Noise overlay */
+.noise {
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9997;
+}
+
+/* ========== LOADER GLITCH ========== */
+#security-loader.loader-glitch {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--louca-bg);
+}
+
+.loader-glitch-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #0d0d18 0%, #050508 70%);
+}
+
+.loader-glitch-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 90vw;
+}
+
+.loader-logo-wrap {
+    margin-bottom: 1.5rem;
+}
+
+.loader-logo-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    animation: louca-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes louca-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+}
+
+.loader-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--louca-cyan);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.loader-title {
+    font-size: 2.2rem;
+    color: var(--louca-white);
+    margin: 0 0 0.5rem;
+    letter-spacing: 2px;
+}
+
+.loader-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: rgba(232, 232, 255, 0.7);
+    margin-bottom: 1.5rem;
+}
+
+.loader-bar-wrap {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    background: rgba(0, 245, 255, 0.1);
+    border: 1px solid var(--louca-cyan);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--louca-cyan), var(--louca-magenta));
+    box-shadow: var(--louca-glow-strong);
+    border-radius: 8px;
+    transition: width 0.2s ease-out;
+}
+
+.loader-bar-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: inset 0 0 20px rgba(0, 245, 255, 0.2);
+    pointer-events: none;
+}
+
+.loader-pct {
+    font-size: 1.2rem;
+    color: var(--louca-cyan);
+    margin-bottom: 1rem;
+}
+
+.loader-status {
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader-status #current-slide {
+    font-family: 'Share Tech Mono', monospace;
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+    min-height: 1.5rem;
+}
+
+/* Glitch text no loader */
+.glitch-text {
+    position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch-text::before {
+    color: var(--louca-cyan);
+    animation: glitch-1 0.3s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    transform: translate(-2px, 2px);
+}
+
+.glitch-text::after {
+    color: var(--louca-magenta);
+    animation: glitch-2 0.4s infinite;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    transform: translate(2px, -2px);
+}
+
+@keyframes glitch-1 {
+    0% { opacity: 0.8; transform: translate(-2px, 2px); }
+    50% { opacity: 0; transform: translate(2px, -2px); }
+    100% { opacity: 0.8; transform: translate(-2px, 2px); }
+}
+
+@keyframes glitch-2 {
+    0% { opacity: 0; transform: translate(2px, -2px); }
+    50% { opacity: 0.8; transform: translate(-2px, 2px); }
+    100% { opacity: 0; transform: translate(2px, -2px); }
+}
+
+.loader-fade-out {
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+}
+
+.slide-fade-in {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in forwards;
+}
+
+/* fadeIn sem translateY para evitar salto no loader */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* ========== CONTAINER E SECTIONS ========== */
+.hq-container-louca {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.story-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+    box-sizing: border-box;
+}
+
+/* ========== PANEL GLITCH ========== */
+.louca-panel {
+    width: 100%;
+    max-width: 900px;
+    padding: 28px;
+    background: var(--louca-bg-panel);
+    border: 2px solid var(--louca-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), var(--louca-glow), inset 0 0 60px rgba(0, 245, 255, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.louca-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--louca-cyan), transparent);
+    opacity: 0.8;
+}
+
+.piece {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.panel-content .piece.piece-left {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.panel-content .piece.piece-left .panel-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.panel-content .piece.piece-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+}
+
+.panel-content {
+    display: flex;
+    gap: 24px;
+    align-items: stretch;
+    margin: 16px 0;
+    flex: 1;
+    min-height: 0;
+}
+
+.panel-content-intro {
+    min-height: 200px;
+}
+
+/* Títulos com glitch */
+.louca-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--louca-white);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 8px;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+}
+
+.glitch-title {
+    position: relative;
+}
+
+.glitch-title:hover {
+    animation: glitch-title-burst 0.4s ease;
+}
+
+@keyframes glitch-title-burst {
+    0% { text-shadow: 0 0 20px rgba(0, 245, 255, 0.3); }
+    25% { text-shadow: -3px 0 var(--louca-magenta), 3px 0 var(--louca-cyan); transform: translate(-2px, 1px); }
+    50% { text-shadow: 2px 0 var(--louca-cyan), -2px 0 var(--louca-magenta); transform: translate(2px, -1px); }
+    75% { text-shadow: -2px 0 var(--louca-magenta), 2px 0 var(--louca-cyan); transform: translate(1px, 2px); }
+    100% { text-shadow: 0 0 20px rgba(0, 245, 255, 0.3); transform: translate(0); }
+}
+
+/* Glitch burst ao entrar na tela (script adiciona a classe) */
+.louca-title.glitch-burst {
+    animation: glitch-burst 0.5s ease-out;
+}
+
+@keyframes glitch-burst {
+    0% { text-shadow: 0 0 20px rgba(0, 245, 255, 0.3); transform: translate(0); }
+    10% { text-shadow: -4px 0 var(--louca-magenta), 4px 0 var(--louca-cyan); transform: translate(-3px, 2px); }
+    20% { text-shadow: 3px 0 var(--louca-cyan), -3px 0 var(--louca-magenta); transform: translate(3px, -2px); }
+    30% { text-shadow: -2px 2px var(--louca-magenta), 2px -2px var(--louca-cyan); transform: translate(-2px, -1px); }
+    40% { text-shadow: 2px -2px var(--louca-cyan), -2px 2px var(--louca-magenta); transform: translate(2px, 1px); }
+    50% { text-shadow: -3px 0 var(--louca-magenta), 3px 0 var(--louca-cyan); transform: translate(-1px, 2px); }
+    60% { text-shadow: 3px 0 var(--louca-cyan), -3px 0 var(--louca-magenta); transform: translate(1px, -2px); }
+    100% { text-shadow: 0 0 25px rgba(0, 245, 255, 0.5); transform: translate(0); }
+}
+
+.panel-visual-img.louca-img {
+    max-width: 280px;
+    width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(0, 245, 255, 0.2));
+    margin: 0 auto;
+    display: block;
+}
+
+.panel-text-frame.louca-frame {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--louca-border);
+    border-radius: 8px;
+    padding: 16px;
+    color: var(--louca-white);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-y: auto;
+    max-height: 320px;
+}
+
+.louca-p {
+    margin: 0 0 10px;
+}
+
+.louca-p:last-child {
+    margin-bottom: 0;
+}
+
+.louca-link {
+    color: var(--louca-cyan);
+    text-decoration: none;
+    border-bottom: 1px solid var(--louca-cyan);
+    transition: color 0.2s, border-color 0.2s, text-shadow 0.2s;
+}
+
+.louca-link:hover {
+    color: var(--louca-magenta);
+    border-bottom-color: var(--louca-magenta);
+    text-shadow: 0 0 10px var(--louca-magenta);
+}
+
+.panel-footer {
+    margin-top: 16px;
+}
+
+.louca-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 16px;
+    text-align: center;
+    border: 2px solid;
+    border-radius: 8px;
+}
+
+.louca-badge-1 {
+    background: rgba(0, 245, 255, 0.08);
+    border-color: var(--louca-cyan);
+    color: var(--louca-cyan);
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+}
+
+.louca-badge-2 {
+    background: rgba(0, 245, 255, 0.08);
+    border-color: var(--louca-cyan);
+    color: var(--louca-cyan);
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+}
+
+/* ========== SLIDE FINAL ========== */
+.louca-final {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 60px 20px;
+}
+
+.piece-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.louca-logo {
+    max-width: 260px;
+    width: 100%;
+    height: auto;
+    animation: louca-pulse 2s ease-in-out infinite;
+}
+
+.louca-frase {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    color: var(--louca-white);
+    text-align: center;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+}
+
+/* ========== FOOTER ========== */
+.louca-footer {
+    background: var(--louca-bg-panel);
+    border-top: 2px solid var(--louca-border);
+    border-radius: 12px 12px 0 0;
+    padding: 24px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+.louca-footer.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.louca-footer .footer-text {
+    margin: 0;
+    font-size: 0.85rem;
+    color: rgba(232, 232, 255, 0.7);
+}
+
+/* ========== LOADER DESKTOP - AUMENTO 30% ========== */
+@media (min-width: 769px) {
+    .loader-glitch-content {
+        transform: scale(1.3);
+    }
+}
+
+/* ========== RESPONSIVO ========== */
+@media (max-width: 768px) {
+    .panel-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .panel-visual-img.louca-img {
+        max-width: 85%;
+    }
+
+    .louca-panel {
+        padding: 20px;
+    }
+
+    .louca-final {
+        gap: 40px;
+        padding: 40px 16px;
+    }
+
+    .louca-logo {
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .louca-panel {
+        padding: 16px;
+    }
+
+    .louca-title {
+        font-size: 1.25rem;
+    }
+
+    .panel-text-frame.louca-frame {
+        max-height: 280px;
+        padding: 12px;
+    }
+}
+

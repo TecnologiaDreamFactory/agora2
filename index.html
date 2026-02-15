@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E AGORA? — ALERTA</title>
+    <link rel="icon" type="image/png" sizes="any" href="img/logo.png">
+    <link rel="shortcut icon" type="image/x-icon" href="img/logo.png">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="versao-louca">
+<!-- Camada de scanlines (glitch) -->
+<div class="scanlines" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<script>
+    (function() {
+        function hideSections() {
+            var first = document.getElementById('section-1');
+            if (first) {
+                first.style.cssText = 'opacity:0 !important; visibility:hidden !important; display:none !important; pointer-events:none !important;';
+            }
+            document.querySelectorAll('.story-section').forEach(function(s, i) {
+                if (i > 0) {
+                    s.style.cssText = 'opacity:0 !important; visibility:hidden !important; pointer-events:none !important;';
+                }
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', hideSections);
+        } else {
+            hideSections();
+        }
+    })();
+</script>
+
+<!-- LOADER GLITCH -->
+<div id="security-loader" class="loader-glitch">
+    <div class="loader-glitch-bg"></div>
+    <div class="loader-glitch-content">
+        <div class="loader-logo-wrap">
+            <img src="img/logo.png" alt="Logo" class="loader-logo-img">
+        </div>
+        <p class="loader-label font-['Orbitron']">INICIALIZANDO SISTEMA</p>
+        <h2 class="loader-title font-['Bangers'] glitch-text" data-text="E AGORA?">E AGORA?</h2>
+        <p class="loader-sub">7 passos. Celular perdido. Você protegido.</p>
+        <div class="loader-bar-wrap">
+            <div id="progress-bar" class="loader-bar-fill" style="width: 0%;"></div>
+            <div class="loader-bar-glow"></div>
+        </div>
+        <div class="loader-pct font-['Orbitron']">
+            <span id="progress-text">0</span>%
+        </div>
+        <div id="status-text" class="loader-status">
+            <div id="current-slide" class="slide-fade-in"></div>
+        </div>
+    </div>
+</div>
+
+<div class="hq-container hq-container-louca">
+    <section class="story-section" id="section-1">
+        <div class="panel louca-panel">
+            <div class="piece piece-top">
+                <h2 class="louca-title glitch-title" data-text="1. ACONTECEU E AGORA? PRIORIDADE Nº 1: SEGURANÇA">1. ACONTECEU E AGORA? PRIORIDADE Nº 1: SEGURANÇA</h2>
+            </div>
+            <div class="panel-content panel-content-intro">
+                <div class="piece piece-left">
+                    <div class="panel-visual">
+                        <img src="img/slide1cont.png" alt="Ilustração" class="panel-visual-img louca-img">
+                    </div>
+                </div>
+                <div class="piece piece-right">
+                    <div class="panel-copy">
+                        <div class="panel-text-frame louca-frame">
+                            <p class="louca-p">• Antes de tudo, mantenha a calma. Não tente reagir, perseguir ou negociar com o agressor — dispositivos e contas podem ser bloqueados depois.</p>
+                            <p class="louca-p">• Proteja-se e tente se afastar do local rapidamente.</p>
+                            <p class="louca-p">• Procure um local seguro (comércio, posto policial, pessoas).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="piece piece-bottom">
+                <div class="panel-footer">
+                    <div class="louca-badge louca-badge-1">O Sombra levou o celular! A corrida para proteger a vida digital começou.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section" id="section-2">
+        <div class="panel louca-panel">
+            <div class="piece piece-top">
+                <h2 class="louca-title glitch-title" data-text="2. O QUE FAZER NOS PRIMEIROS 5 MINUTOS">2. O QUE FAZER NOS PRIMEIROS 5 MINUTOS - AÇÕES DE EMERGENCIA</h2>
+            </div>
+            <div class="panel-content panel-content-intro">
+                <div class="piece piece-left">
+                    <div class="panel-visual">
+                        <img src="img/slide2cont.png" alt="Ilustração" class="panel-visual-img louca-img">
+                    </div>
+                </div>
+                <div class="piece piece-right">
+                    <div class="panel-copy">
+                        <div class="panel-text-frame louca-frame">
+                            <p class="louca-p">Se conseguir acesso a outro celular ou computador:</p>
+                            <p class="louca-p">• Altere a senha do e-mail principal — é a porta de entrada para tudo.</p>
+                            <p class="louca-p">• Bloqueie o celular remotamente</p>
+                            <p class="louca-p">• Deslogue de todos os dispositivos (Google / Apple).</p>
+                            <p class="louca-p">• Ative o modo perdido ou bloqueio com mensagem na tela.</p>
+                            <p class="louca-p">Android: <a href="https://support.google.com/android/answer/15146908?hl=pt-BR" target="_blank" class="louca-link">suporte Google Android</a></p>
+                            <p class="louca-p">iPhone: <a href="https://support.apple.com/pt-br/120340" target="_blank" class="louca-link">suporte Apple</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="piece piece-bottom">
+                <div class="panel-footer">
+                    <div class="louca-badge louca-badge-2">AGORA O SOMBRA PERDEU O ACESSO AO E-MAIL E AO APARELHO!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section" id="section-3">
+        <div class="panel louca-panel">
+            <div class="piece piece-top">
+                <h2 class="louca-title glitch-title" data-text="3. PROVIDÊNCIAS BANCÁRIAS E TELEFÔNICAS">3. PROVIDÊNCIAS BANCÁRIAS E TELEFÔNICAS</h2>
+            </div>
+            <div class="panel-content panel-content-intro">
+                <div class="piece piece-left">
+                    <div class="panel-visual">
+                        <img src="img/slide3cont.png" alt="Ilustração" class="panel-visual-img louca-img">
+                    </div>
+                </div>
+                <div class="piece piece-right">
+                    <div class="panel-copy">
+                        <div class="panel-text-frame louca-frame">
+                            <p class="louca-p"><strong>1. Bloqueie os apps bancários pela:</strong></p>
+                            <p class="louca-p">• Central telefônica • Caixa eletrônico (alguns bancos permitem)</p>
+                            <p class="louca-p"><strong>2. Solicite bloqueio de cartões de crédito/débito (físicos e virtuais).</strong></p>
+                            <p class="louca-p">• Se tiver PIX, ative limite emergencial ou bloqueio preventivo total</p>
+                            <p class="louca-p">• Revise movimentações suspeitas nas próximas horas.</p>
+                            <p class="louca-p"><strong>3. Ligue para a operadora e bloqueie o número e com o IMEI em mãos bloqueie o Aparelho.</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="piece piece-bottom">
+                <div class="panel-footer">
+                    <div class="louca-badge louca-badge-1">Prioridade: Banco + Operadora!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section" id="section-4">
+        <div class="panel louca-panel">
+            <div class="piece piece-top">
+                <h2 class="louca-title glitch-title" data-text="4. CONTAS E APLICATIVOS CRÍTICOS">4. CONTAS E APLICATIVOS CRÍTICOS</h2>
+            </div>
+            <div class="panel-content panel-content-intro">
+                <div class="piece piece-left">
+                    <div class="panel-visual">
+                        <img src="img/slide4cont.png" alt="Ilustração" class="panel-visual-img louca-img">
+                    </div>
+                </div>
+                <div class="piece piece-right">
+                    <div class="panel-copy">
+                        <div class="panel-text-frame louca-frame">
+                            <p class="louca-p"><strong>Priorize:</strong> E-mail principal, WhatsApp, Instagram/LinkedIn/Facebook, Carteiras (PayPal, Mercado Pago, PicPay), Nuvem de fotos (Google Drive / iCloud).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="piece piece-bottom">
+                <div class="panel-footer">
+                    <div class="louca-badge louca-badge-2">E-mail Mestre! Mudar senha e forçar logout de TUDO!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section" id="section-5">
+        <div class="panel louca-panel">
+            <div class="piece piece-top">
+                <h2 class="louca-title glitch-title" data-text="5. MEDIDAS LEGAIS E DE SEGURANÇA EXTRA">5. MEDIDAS LEGAIS E DE SEGURANÇA EXTRA</h2>
+            </div>
+            <div class="panel-content panel-content-intro">
+                <div class="piece piece-left">
+                    <div class="panel-visual">
+                        <img src="img/slide5cont.png" alt="Ilustração" class="panel-visual-img louca-img">
+                    </div>
+                </div>
+                <div class="piece piece-right">
+                    <div class="panel-copy">
+                        <div class="panel-text-frame louca-frame">
+                            <p class="louca-p"><strong>Depois de tudo bloqueado:</strong></p>
+                            <p class="louca-p">• Registre um Boletim de Ocorrência (pode ser online).</p>
+                            <p class="louca-p">• Solicite troca do chip/linha. Avise contatos para evitar golpes (WhatsApp falso).</p>
+                            <p class="louca-p">• Ative monitoramento de crédito.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="piece piece-bottom">
+                <div class="panel-footer">
+                    <div class="louca-badge louca-badge-1">Camadas extras de proteção!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section" id="section-6">
+        <div class="panel louca-panel">
+            <div class="piece piece-top">
+                <h2 class="louca-title glitch-title" data-text="6. COMO PREVENIR FUTUROS PROBLEMAS">6. COMO PREVENIR FUTUROS PROBLEMAS</h2>
+            </div>
+            <div class="panel-content panel-content-intro">
+                <div class="piece piece-left">
+                    <div class="panel-visual">
+                        <img src="img/slide6cont.png" alt="Ilustração" class="panel-visual-img louca-img">
+                    </div>
+                </div>
+                <div class="piece piece-right">
+                    <div class="panel-copy">
+                        <div class="panel-text-frame louca-frame">
+                            <p class="louca-p"><strong>Segurança digital preventiva:</strong> Senha forte + biometria + senha do chip. Não deixe agência/conta salvas no app. Ative verificação em duas etapas. Evite apps logados sem PIN. Nunca senha em bloco de notas. Backups automáticos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="piece piece-bottom">
+                <div class="panel-footer">
+                    <div class="louca-badge louca-badge-2">Prevenção nunca é demais!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section" id="section-7">
+        <div class="panel louca-panel">
+            <div class="piece piece-top">
+                <h2 class="louca-title glitch-title" data-text="7. CONTE COM A EQUIPE DE TI">7. CONTE COM A EQUIPE DE TI</h2>
+            </div>
+            <div class="panel-content panel-content-intro">
+                <div class="piece piece-left">
+                    <div class="panel-visual">
+                        <img src="img/slide7cont.png" alt="Ilustração" class="panel-visual-img louca-img">
+                    </div>
+                </div>
+                <div class="piece piece-right">
+                    <div class="panel-copy">
+                        <div class="panel-text-frame louca-frame">
+                            <p class="louca-p"><strong>Suporte da TI:</strong> Apoio total em emergência ou suspeita de invasão. Sua ação preventiva é insubstituível. Solicite ao gestor: bloqueio da conta corporativa; bloqueio de chip e aparelho da empresa.</p>
+                            <p class="louca-p"><strong>Dúvidas? <a href="mailto:ti@dreamfactory.com.br" class="louca-link">ti@dreamfactory.com.br</a></strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="piece piece-bottom">
+                <div class="panel-footer">
+                    <div class="louca-badge louca-badge-1">Estamos aqui para apoiar!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section" id="section-8">
+        <div class="panel-final louca-final">
+            <div class="piece piece-center logo-piece">
+                <img src="img/logo2.png" alt="Dream Factory" class="logo-final louca-logo">
+            </div>
+            <div class="piece piece-center frase-piece">
+                <p class="frase-final louca-frase font-['Bangers']">Juntos Somos Fortes!</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="hq-footer louca-footer" id="hq-footer">
+    <p class="footer-text">© 2026 Criado no Laboratório de Tecnologia da Dream Factory</p>
+</footer>
+
+<script src="loader.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
